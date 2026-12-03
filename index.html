@@ -1,1 +1,74 @@
-Bientôt
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafael Cunha Da Silva — Artiste</title>
+  <meta name="description" content="Portfolio de Rafael Cunha Da Silva : peintures, sculptures et installations. Créatures fantastiques dans des décors contemporains.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,700;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="accueil" data-base="">
+  <div class="neon"></div>
+  <header class="barre">
+    <a href="#">R.C.D.S.</a>
+    <nav>
+      <a href="#oeuvres">Œuvres</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+      <a href="expo/">Expo</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="entete">
+      <p class="dossier">Dossier n° 01 — Archive des Amalgamés</p>
+      <h1><span>Rafael</span><span>Cunha <span class="surligne">Da Silva</span></span></h1>
+      <p class="accroche" data-info="accroche"></p>
+      <div class="tampon">Spécimen vivant</div>
+    </section>
+
+    <section id="oeuvres">
+      <div class="outils">
+        <span class="lab">Classer par :</span>
+        <button class="filtre actif" data-f="tout">Tout</button>
+        <button class="filtre" data-f="peinture">Peintures</button>
+        <button class="filtre" data-f="sculpture">Sculptures</button>
+        <button class="filtre" data-f="installation">Installations</button>
+      </div>
+      <div class="grille" id="grille"></div>
+    </section>
+
+    <section class="bloc" id="apropos">
+      <h2>À propos</h2>
+      <p data-info="bio"></p>
+    </section>
+
+    <section class="bloc" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p>Pour une exposition, une acquisition ou simplement pour parler des créatures :</p>
+        <div class="contact-liens">
+          <a class="bouton" id="lien-mail" href="#">email</a>
+          <a class="bouton rose" id="lien-insta" href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="annee"></span> Rafael Cunha Da Silva</span>
+    <span>Toutes les œuvres sont reproduites avec l'accord de l'artiste</span>
+  </footer>
+
+  <dialog id="visionneuse">
+    <button class="vis-fermer" aria-label="Fermer">Fermer ✕</button>
+    <div class="vis-corps"><div class="vis-image"></div><div class="vis-texte"></div></div>
+  </dialog>
+
+  <script src="oeuvres.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

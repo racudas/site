@@ -1,0 +1,189 @@
+/* Couleurs du site — tu peux les changer ici */
+:root {
+  --papier: #efede4;
+  --encre: #141317;
+  --gris: #6d6a72;
+  --acide: #c8ff2e;
+  --rose: #ff5ca8;
+  --violet: #7a5cff;
+  --ligne: #141317;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* grain de papier */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Néon de bureau qui grésille */
+.neon {
+  height: 6px; background: var(--acide);
+  box-shadow: 0 0 18px 4px rgba(200,255,46,.55);
+  animation: gresille 7s infinite steps(1);
+}
+@keyframes gresille {
+  0%, 41%, 44%, 46%, 100% { opacity: 1; }
+  42%, 45% { opacity: .25; }
+  43% { opacity: .7; }
+}
+
+.barre {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .9rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--ligne);
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+}
+.barre nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.barre a { text-decoration: none; }
+.barre a:hover { background: var(--acide); }
+
+.wrap { padding: 0 clamp(1rem, 4vw, 3rem); max-width: 1400px; margin: 0 auto; }
+
+/* En-tête */
+.entete { padding: clamp(3rem, 10vw, 8rem) 0 clamp(2rem, 6vw, 4rem); position: relative; }
+.entete .dossier {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gris);
+  margin: 0 0 1rem;
+}
+.entete h1 {
+  font-family: var(--serif); font-weight: 800; font-style: italic;
+  font-size: clamp(3rem, 11vw, 10rem); line-height: .88; letter-spacing: -.03em;
+  margin: 0;
+}
+.entete h1 span { display: block; }
+.entete h1 .surligne { background: linear-gradient(transparent 55%, var(--rose) 55%, var(--rose) 88%, transparent 88%); display: inline; }
+.entete .accroche { max-width: 34rem; margin: 2rem 0 0; font-size: 1rem; }
+
+/* Tampon */
+.tampon {
+  position: absolute; right: 0; top: clamp(2rem, 8vw, 6rem);
+  border: 3px solid var(--violet); color: var(--violet);
+  padding: .4rem .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  transform: rotate(8deg); font-size: .8rem; opacity: .85;
+}
+
+/* Filtres */
+.outils {
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+  border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne);
+  padding: .8rem 0; margin-bottom: 2rem;
+}
+.outils .lab { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); margin-right: .5rem; }
+.filtre {
+  font: inherit; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
+  background: none; border: 1px solid var(--ligne); border-radius: 99px;
+  padding: .35rem .9rem; cursor: pointer; color: var(--encre);
+}
+.filtre:hover { background: var(--acide); }
+.filtre.actif { background: var(--encre); color: var(--papier); }
+
+/* Grille de fiches */
+.grille {
+  display: grid; gap: clamp(1rem, 2vw, 1.6rem);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-bottom: 5rem;
+}
+.fiche {
+  all: unset; cursor: pointer; display: flex; flex-direction: column;
+  background: #f8f7f1; border: 1px solid var(--ligne);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative;
+}
+.fiche[hidden] { display: none; }
+.fiche:hover, .fiche:focus-visible { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--accent); }
+.fiche:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.fiche-num {
+  position: absolute; top: .6rem; left: .6rem; z-index: 2;
+  background: var(--papier); border: 1px solid var(--ligne); font-size: .7rem; padding: .1rem .4rem;
+}
+.fiche-visuel { aspect-ratio: 4 / 5; overflow: hidden; border-bottom: 1px solid var(--ligne); background: #e3e0d5; }
+.fiche-visuel img, .fiche-visuel svg { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.fiche:hover .fiche-visuel img { transform: scale(1.04); }
+.fiche-texte { padding: .9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+.fiche-cat { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); margin: 0; }
+.fiche-titre { font-family: var(--serif); font-size: 1.45rem; font-style: italic; font-weight: 700; line-height: 1.1; }
+.fiche-serie { font-size: .78rem; color: var(--violet); margin: 0; }
+
+/* Sections texte */
+.bloc {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem;
+  border-top: 1px solid var(--ligne); padding: 3rem 0 4rem;
+}
+.bloc h2 {
+  font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0; line-height: 1;
+}
+.bloc p { max-width: 40rem; margin-top: 0; font-size: 1rem; }
+.contact-liens { display: flex; flex-wrap: wrap; gap: 1rem; }
+.bouton {
+  display: inline-block; text-decoration: none; border: 1px solid var(--ligne);
+  padding: .7rem 1.2rem; background: var(--acide); font-weight: 700;
+  box-shadow: 4px 4px 0 var(--encre); transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); }
+.bouton.rose { background: var(--rose); }
+
+footer {
+  border-top: 1px solid var(--ligne); padding: 1.2rem clamp(1rem, 4vw, 3rem);
+  font-size: .75rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* Visionneuse */
+dialog#visionneuse {
+  border: 1px solid var(--ligne); padding: 0; max-width: min(1000px, 94vw); width: 100%;
+  background: var(--papier); color: var(--encre);
+}
+dialog#visionneuse::backdrop { background: rgba(20,19,23,.75); backdrop-filter: blur(3px); }
+.vis-corps { display: grid; grid-template-columns: 1.2fr 1fr; }
+.vis-image { background: #e3e0d5; min-height: 300px; }
+.vis-image img, .vis-image svg { width: 100%; height: 100%; object-fit: contain; max-height: 80vh; }
+.vis-texte { padding: 2rem; overflow: auto; max-height: 80vh; }
+.vis-texte h3 { font-family: var(--serif); font-style: italic; font-size: 2.2rem; line-height: 1; margin: .3rem 0 .5rem; }
+.vis-tech { font-size: .85rem; color: var(--gris); border-top: 1px dashed var(--gris); border-bottom: 1px dashed var(--gris); padding: .5rem 0; }
+.vis-fermer {
+  position: absolute; top: .6rem; right: .6rem; font: inherit; cursor: pointer;
+  background: var(--encre); color: var(--papier); border: 0; padding: .35rem .7rem;
+}
+
+/* Page expo (pensée pour le téléphone) */
+.expo-entete { padding: 2.5rem 0 2rem; }
+.expo-etiquette {
+  display: inline-block; background: var(--encre); color: var(--acide);
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; padding: .25rem .6rem;
+}
+.expo-entete h1 {
+  font-family: var(--serif); font-style: italic; font-weight: 800;
+  font-size: clamp(2.6rem, 10vw, 6rem); line-height: .92; margin: 1rem 0;
+}
+.expo-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.expo-meta span::before { content: "▲ "; color: var(--rose); }
+.expo-texte { font-size: 1rem; max-width: 38rem; }
+.expo-artiste { font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+
+@media (max-width: 720px) {
+  .bloc { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0 3rem; }
+  .vis-corps { grid-template-columns: 1fr; }
+  .vis-image { min-height: 0; }
+  .tampon { display: none; }
+  .grille { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .fiche-titre { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon { animation: none; }
+  * { transition: none !important; }
+}

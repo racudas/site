@@ -1,0 +1,2 @@
+Mets les photos de tes œuvres dans ce dossier (format .jpg ou .webp, idéalement moins de 500 Ko chacune, environ 1600 px de large).
+Puis, dans oeuvres.js, remplace  image: null  par  image: "images/nom-de-ta-photo.jpg"

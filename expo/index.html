@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exposition — Rafael Cunha Da Silva</title>
+  <meta name="description" content="Les œuvres de l'exposition de Rafael Cunha Da Silva.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,700;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="expo" data-base="../">
+  <div class="neon"></div>
+  <header class="barre">
+    <a href="../">Rafael Cunha Da Silva</a>
+    <nav><a href="../">Tout le portfolio →</a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="expo-entete">
+      <span class="expo-etiquette">Vous êtes dans l'exposition</span>
+      <h1 data-info="expo.titre"></h1>
+      <div class="expo-meta">
+        <span data-info="expo.dates"></span>
+        <span data-info="expo.lieu"></span>
+      </div>
+      <p class="expo-texte" data-info="expo.texte"></p>
+      <p class="expo-artiste">— Rafael Cunha Da Silva</p>
+    </section>
+
+    <div class="outils"><span class="lab">Œuvres exposées — touchez une fiche pour en savoir plus</span></div>
+    <div class="grille" id="grille"></div>
+
+    <section class="bloc">
+      <h2>Rester en contact</h2>
+      <div>
+        <p>Une œuvre vous a parlé ? Écrivez-moi ou suivez la suite du travail.</p>
+        <div class="contact-liens">
+          <a class="bouton" id="lien-mail" href="#">email</a>
+          <a class="bouton rose" id="lien-insta" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a class="bouton" href="../" style="background:var(--papier)">Voir tout le portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="annee"></span> Rafael Cunha Da Silva</span>
+    <span>rafaelcunhadasilva.com</span>
+  </footer>
+
+  <dialog id="visionneuse">
+    <button class="vis-fermer" aria-label="Fermer">Fermer ✕</button>
+    <div class="vis-corps"><div class="vis-image"></div><div class="vis-texte"></div></div>
+  </dialog>
+
+  <script src="../oeuvres.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
