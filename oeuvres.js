@@ -1,87 +1,114 @@
 /* =========================================================
-   FICHIER À MODIFIER — tout le contenu du site est ici.
-   Pour ajouter une œuvre : copie un bloc { ... }, colle-le,
-   change le texte, et mets ta photo dans le dossier /images.
+   LE SEUL FICHIER À MODIFIER
+   ---------------------------------------------------------
+   Photos / vidéos  → dossier images/
+   Petites vignettes carrées (facultatif) → dossier images/mini/
+   PDF (CV, dossier…) → dossier fichiers/
+   Respecte bien les guillemets "..." et les virgules.
    ========================================================= */
 
 const INFOS = {
   nom: "Rafael Cunha Da Silva",
-  accroche: "Peintures, sculptures, installations. Créatures, bureaux, lumières néon et choses qui ne devraient pas être là.",
-  bio: "Artiste plasticien formé à l'ECAL, Rafael Cunha Da Silva construit un monde où le fantastique s'installe dans des décors contemporains : open spaces, lieux de travail, intérieurs ordinaires. Ses monstres, colorés et inquiétants, parlent de corps transformés, de travail, de marges et de métamorphoses.",
-  email: "ton-email@exemple.com",          // ← à remplacer
-  instagram: "https://instagram.com/",      // ← à remplacer (ou laisser vide "")
+
+  // Fond de couleur derrière chaque œuvre :
+  //   true  = le fond prend la couleur de l'œuvre
+  //   false = fond neutre (papier clair) partout
+  fondCouleur: false,
+
+  bio: [
+    "Rafael Cunha Da Silva est artiste plasticien, formé à l'ECAL. Il travaille la peinture, la sculpture et l'installation.",
+    "Ses créatures, faites de laine, de poils, de sable ou de béton, habitent les lieux qu'on ne regarde pas : entrepôts, couloirs, locaux de ménage, bureaux après la fermeture. Sous leurs corps énormes dépasse souvent un petit visage humain. Elles parlent de travail, de fatigue, de corps transformés et de ce qui se passe quand plus personne ne regarde."
+  ],
+  // Version anglaise de la bio (affichée quand on choisit EN)
+  bio_en: [
+    "Rafael Cunha Da Silva is a visual artist trained at ECAL. He works across painting, sculpture and installation.",
+    "His creatures, made of wool, hair, sand or concrete, inhabit the places nobody looks at: warehouses, corridors, janitor's closets, offices after closing time. A small human face often peers out from their huge bodies. They speak of work, fatigue, transformed bodies, and what happens when no one is watching."
+  ],
+  email: "ton-email@exemple.com",           // ← à remplacer
+  instagram: "",                             // ex. "https://instagram.com/racudas"
+  cv: "",                                    // ex. "fichiers/cv.pdf"
+  dossier: "",                               // ex. "fichiers/portfolio.pdf"
 
   // Page de l'exposition (celle du QR code)
   expo: {
     titre: "Titre de l'exposition",         // ← à remplacer
-    dates: "Dates à préciser",              // ex. "12 — 28 février 2027"
-    lieu: "Lieu à préciser",                // ex. "Galerie X, Lausanne"
-    texte: "Bienvenue ! Vous venez de scanner le QR code de l'exposition. Retrouvez ici les œuvres présentées, quelques mots sur chacune, et de quoi suivre la suite du travail."
+    dates: "Dates à préciser",
+    lieu: "Lieu à préciser",
+    texte: "Merci d'être passé·e. Voici les œuvres présentées dans l'exposition.",
+    // en anglais (laisser "" = on garde le français)
+    titre_en: "",
+    dates_en: "",
+    texte_en: "Thank you for coming. Here are the works shown in the exhibition."
   }
 };
 
-/* categorie : "peinture", "sculpture" ou "installation"
-   image : "images/nom-du-fichier.jpg" (ou null tant que tu n'as pas la photo)
-   expo : true si l'œuvre est présentée dans l'exposition du QR code */
+/* ---------------------------------------------------------
+   LES ŒUVRES — dans l'ordre de la barre d'inventaire.
+
+   id      : nom court sans espace ni accent (sert à l'adresse)
+   couleur : la couleur du fond quand l'œuvre est affichée.
+             Laisse "" et le site choisit tout seul la couleur dominante de l'œuvre.
+             Mets un code (ex. "#6b2a57") pour imposer ta propre couleur.
+   image   : la photo de l'œuvre, bien cadrée (ou une vidéo .mp4)
+   mini    : vignette carrée pour la barre (sinon la photo est utilisée)
+   expo    : true si l'œuvre est dans l'exposition du QR code
+   texte   : la description, affichée quand on clique sur l'image
+   technique_en, texte_en : les mêmes infos en anglais (si vides, le français s'affiche)
+   Laisse "" pour une info que tu ne veux pas afficher.
+   --------------------------------------------------------- */
 const OEUVRES = [
   {
+    id: "joao-pestana",
+    titre: "João Pestana",
+    annee: "",                 // ← à compléter
+    technique: "",             // ex. "Huile sur toile"
+    technique_en: "",          // ex. "Oil on canvas"
+    dimensions: "",            // ex. "120 × 80 cm"
+    couleur: "#6b2a57",
+    image: "images/joao-pestana.jpg",
+    mini: "images/mini/joao-pestana.jpg",
+    expo: true,
+    texte: "",
+    texte_en: ""
+  },
+  {
+    id: "ultrapu",
     titre: "L'Ultrapu",
-    serie: "Les Amalgamés",
     annee: "",
-    categorie: "installation",
-    technique: "Installation sculpturale, laine, écran, voix",
-    image: null,
+    technique: "Laine, techniques mixtes",
+    technique_en: "Wool, mixed media",
+    dimensions: "",
+    couleur: "#8d90cf",
+    image: "images/ultrapu.jpg",
+    mini: "images/mini/ultrapu.jpg",
     expo: true,
-    description: "Issue du bestiaire fictif Les Amalgamés (travail de Master, ECAL). L'Ultrapu est un ouvrier post-humain, modifié pour supporter des tâches extrêmes puis usé par elles. Petit, voûté, couvert de laine, il fait face à un écran où une grenouille reste immobile, pendant que sa voix raconte son histoire. Une réflexion sur le travail, l'adaptation et le contrôle des corps."
+    texte: "De la série Les Amalgamés, un bestiaire fictif. L'Ultrapu est un ouvrier post-humain, modifié pour supporter des tâches extrêmes puis usé par elles. Petit, voûté, couvert de laine, il garde un visage humain.",
+    texte_en: "From the series Les Amalgamés, a fictional bestiary. L'Ultrapu is a post-human worker, altered to endure extreme tasks and then worn out by them. Short, hunched, covered in wool, he still has a human face."
   },
   {
-    titre: "Titre de l'œuvre",
-    serie: "Les Amalgamés",
+    id: "wild-gravelocks",
+    titre: "Wild Gravelocks",
     annee: "",
-    categorie: "sculpture",
-    technique: "Technique, matériaux",
-    image: null,
+    technique: "",
+    dimensions: "",
+    couleur: "#d9a93c",
+    image: "images/wild-gravelocks.jpg",
+    mini: "images/mini/wild-gravelocks.jpg",
     expo: true,
-    description: "Quelques lignes sur l'œuvre."
+    texte: "",
+    texte_en: ""
   },
   {
-    titre: "Titre de l'œuvre",
-    serie: "",
+    id: "castle-of-illusion",
+    titre: "Castle of Illusion",
     annee: "",
-    categorie: "peinture",
-    technique: "Huile sur toile, dimensions",
-    image: null,
-    expo: true,
-    description: "Quelques lignes sur l'œuvre."
-  },
-  {
-    titre: "Titre de l'œuvre",
-    serie: "",
-    annee: "",
-    categorie: "peinture",
-    technique: "Acrylique sur toile, dimensions",
-    image: null,
+    technique: "",
+    dimensions: "",
+    couleur: "#9fc6df",
+    image: "images/castle-of-illusion.jpg",
+    mini: "images/mini/castle-of-illusion.jpg",
     expo: false,
-    description: "Quelques lignes sur l'œuvre."
-  },
-  {
-    titre: "Titre de l'œuvre",
-    serie: "",
-    annee: "",
-    categorie: "sculpture",
-    technique: "Technique, matériaux",
-    image: null,
-    expo: false,
-    description: "Quelques lignes sur l'œuvre."
-  },
-  {
-    titre: "Titre de l'œuvre",
-    serie: "",
-    annee: "",
-    categorie: "installation",
-    technique: "Technique, matériaux",
-    image: null,
-    expo: false,
-    description: "Quelques lignes sur l'œuvre."
+    texte: "",
+    texte_en: ""
   }
 ];
