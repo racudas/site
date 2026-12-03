@@ -13,7 +13,7 @@ const INFOS = {
   // Fond de couleur derrière chaque œuvre :
   //   true  = le fond prend la couleur de l'œuvre
   //   false = fond neutre (papier clair) partout
-  fondCouleur: true,
+  fondCouleur: false,
 
   bio: [
     "Rafael Cunha Da Silva est artiste plasticien, formé à l'ECAL. Il travaille la peinture, la sculpture et l'installation.",
