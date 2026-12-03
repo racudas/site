@@ -1,2 +1,17 @@
-Mets les photos de tes œuvres dans ce dossier (format .jpg ou .webp, idéalement moins de 500 Ko chacune, environ 1600 px de large).
-Puis, dans oeuvres.js, remplace  image: null  par  image: "images/nom-de-ta-photo.jpg"
+AJOUTER UNE ŒUVRE
+
+1. Mets la photo ici (dossier images), avec un nom simple sans espace ni accent :
+   ex. mon-oeuvre.jpg  (environ 2000 px de large, moins de 1 Mo)
+   Tu peux aussi mettre une vidéo courte .mp4.
+
+2. Facultatif : mets une petite version carrée (environ 240 × 240 px) dans images/mini/
+   C'est la vignette de la barre d'inventaire. Sinon, la grande photo est utilisée.
+
+3. Dans oeuvres.js, copie un bloc { ... } d'une œuvre existante, colle-le où tu veux
+   dans la liste, et change : id, titre, année, technique, image, mini, texte.
+   Pour la couleur du fond, laisse  couleur: "",  et le site la choisit tout seul
+   d'après ton œuvre. Mets un code couleur seulement si tu veux en imposer une.
+
+Une seule photo par œuvre, bien cadrée :
+   image: "images/mon-oeuvre.jpg",
+Quand on clique sur l'image, la description (la ligne texte) s'affiche par-dessus.

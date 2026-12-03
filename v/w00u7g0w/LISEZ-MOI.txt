@@ -1,0 +1,16 @@
+PAGE VIDÉO SECRÈTE (QR code de l'expo)
+
+Cette page n'est liée nulle part sur le site. On y accède seulement avec le QR code,
+qui contient une clé. Sans la clé (page rechargée, adresse copiée, bouton retour),
+la page renvoie directement vers le site.
+
+1. Nomme ta vidéo  video.mp4  et mets-la dans CE dossier (à côté de index.html).
+   Format conseillé : MP4 (H.264), 1080p, MOINS DE 25 Mo
+   (c'est la limite d'envoi par le site de GitHub).
+   Pour la compresser : HandBrake (gratuit), préréglage "Fast 1080p30".
+
+2. Si ta vidéo est trop lourde même compressée : mets-la sur Vimeo (paramètre
+   "Masquée / Unlisted"), puis colle le lien du lecteur dans index.html, ligne VIMEO.
+
+3. Ne renomme jamais ce dossier et ne change pas la ligne CLE :
+   le QR code imprimé ne fonctionnerait plus.

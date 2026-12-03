@@ -1,0 +1,5 @@
+Mets ici tes PDF : CV, dossier de présentation…
+Nomme-les simplement (cv.pdf, portfolio.pdf), puis dans oeuvres.js :
+  cv: "fichiers/cv.pdf",
+  dossier: "fichiers/portfolio.pdf",
+Ils apparaissent automatiquement dans la page Info.

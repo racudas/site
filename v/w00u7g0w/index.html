@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>RCDS</title>
+  <meta name="theme-color" content="#0d0c0b">
+  <script>
+    /* ============ RÉGLAGES (les seules lignes à modifier) ============ */
+    var VIDEO = "video.mp4";   // le fichier vidéo, dans ce même dossier
+    var VIMEO = "";            // OU un lien Vimeo (ex. "https://player.vimeo.com/video/123456789?h=abc") si la vidéo est trop lourde
+    var TITRE = "";            // ex. "Titre de la vidéo, 2026"  ("" = rien sous la vidéo)
+    /* ================================================================= */
+
+    // Clé contenue dans le QR code. Sans elle, retour direct au site.
+    var CLE = "wiywcwo4hdky";
+    var SITE = new URL("../../", location.href).href;
+    if (location.hash.slice(1) !== CLE) {
+      location.replace(SITE);
+    } else {
+      // on efface la clé de la barre d'adresse : recharger ou copier l'adresse ne marche plus
+      history.replaceState(null, "", location.pathname);
+    }
+    // retour arrière vers cette page (cache du navigateur) → site
+    window.addEventListener("pageshow", function (e) { if (e.persisted) location.replace(SITE); });
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #0d0c0b; color: #efe9de; font: 13px/1.5 ui-monospace, Menlo, monospace;
+      display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; cursor: pointer;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .08; mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    header { padding: 16px 18px; }
+    .sigle { font-weight: 600; letter-spacing: .16em; display: inline-flex; align-items: center; gap: 10px; }
+    .sigle::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #efe9de; animation: lampe 8s infinite; }
+    @keyframes lampe { 0%, 70%, 74%, 100% { opacity: 1; } 71%, 73% { opacity: .1; } 72% { opacity: .6; } }
+    main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; min-height: 0; }
+    .cadre { position: relative; cursor: default; max-width: 100%; }
+    video, iframe { display: block; max-width: 100%; max-height: calc(100svh - 150px); background: #000; }
+    iframe { width: min(92vw, 160svh); aspect-ratio: 16 / 9; border: 0; }
+    .son {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font: inherit; color: #15120f; background: #f2c230; border: 0; padding: 10px 16px; cursor: pointer;
+      text-transform: uppercase; letter-spacing: .08em; font-size: 12px;
+    }
+    .titre { opacity: .75; cursor: default; }
+    footer { padding: 14px 18px 18px; text-align: center; opacity: .55; font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) { .sigle::before { animation: none; } }
+  </style>
+</head>
+<body>
+  <header><span class="sigle">RCDS</span></header>
+  <main>
+    <div class="cadre" id="cadre"></div>
+    <p class="titre" id="titre"></p>
+  </main>
+  <footer id="aide"></footer>
+
+  <script>
+    var fr = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0;
+    document.documentElement.lang = fr ? "fr" : "en";
+    document.getElementById("aide").textContent = fr
+      ? "Touchez en dehors de la vidéo pour entrer sur le site."
+      : "Tap outside the video to enter the website.";
+    var cadre = document.getElementById("cadre");
+
+    if (VIMEO) {
+      var f = document.createElement("iframe");
+      f.src = VIMEO + (VIMEO.indexOf("?") < 0 ? "?" : "&") + "autoplay=1&muted=1&playsinline=1&title=0&byline=0&portrait=0&dnt=1";
+      f.allow = "autoplay; fullscreen; picture-in-picture";
+      f.allowFullscreen = true;
+      cadre.appendChild(f);
+    } else {
+      var v = document.createElement("video");
+      v.src = VIDEO; v.controls = true; v.autoplay = true; v.muted = true; v.loop = true;
+      v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("controlsList", "nodownload");
+      v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      cadre.appendChild(v);
+      var b = document.createElement("button");
+      b.className = "son"; b.type = "button"; b.textContent = fr ? "Activer le son" : "Sound on";
+      b.addEventListener("click", function (e) { e.stopPropagation(); v.muted = false; v.currentTime = 0; v.play(); b.remove(); });
+      v.addEventListener("volumechange", function () { if (!v.muted) b.remove(); });
+      cadre.appendChild(b);
+    }
+    if (TITRE) document.getElementById("titre").textContent = TITRE;
+
+    // Un clic n'importe où en dehors de la vidéo → le site, sans retour possible
+    document.body.addEventListener("click", function (e) {
+      if (e.target.closest("#cadre") || e.target.closest("#titre")) return;
+      location.replace(SITE);
+    });
+  </script>
+</body>
+</html>
