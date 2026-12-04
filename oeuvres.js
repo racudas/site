@@ -25,7 +25,7 @@ const INFOS = {
     "His creatures, made of wool, hair, sand or concrete, inhabit the places nobody looks at: warehouses, corridors, janitor's closets, offices after closing time. A small human face often peers out from their huge bodies. They speak of work, fatigue, transformed bodies, and what happens when no one is watching."
   ],
   email: "contact@rafaelcunhadasilva.com",           // ← à remplacer
-  instagram: "",                             // ex. "https://instagram.com/racudas"
+  instagram: "https://instagram.com/rafael.cdsv",                             // ex. "https://instagram.com/racudas"
   cv: "",                                    // ex. "fichiers/cv.pdf"
   dossier: "",                               // ex. "fichiers/portfolio.pdf"
 
