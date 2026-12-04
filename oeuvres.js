@@ -16,13 +16,11 @@ const INFOS = {
   fondCouleur: false,
 
   bio: [
-    "Rafael Cunha Da Silva est artiste plasticien, formé à l'ECAL. Il travaille la peinture, la sculpture et l'installation.",
-    "Ses créatures, faites de laine, de poils, de sable ou de béton, habitent les lieux qu'on ne regarde pas : entrepôts, couloirs, locaux de ménage, bureaux après la fermeture. Sous leurs corps énormes dépasse souvent un petit visage humain. Elles parlent de travail, de fatigue, de corps transformés et de ce qui se passe quand plus personne ne regarde."
+    "Venu du dessin et de la bande dessinée, Rafael Cunha Da Silva s'est peu à peu tourné vers la peinture, la sculpture et l'installation. Il y bâtit des mondes hybrides où se croisent matériaux industriels, figures du folklore et lieux de travail, peuplés de héros épuisés, de champions dérisoires, de créatures chimériques et de corps en morceaux. Puisant dans sa propre expérience du travail manuel, il met en scène l'affrontement entre ceux qui travaillent et les systèmes qui les contrôlent. Palettes, chariots de ménage et rings de catch deviennent des décors de théâtre où se jouent l'endurance, l'obsolescence et l'absurde. Grotesques, marginales, parfois rebelles, ses créatures hantent ces lieux réels ou inventés comme des figures tragiques poussées à bout. Entre utilité et fantasme, ces avatars d'ouvriers sont modelés, ou usés, par la répétition des gestes, le travail qu'on ne voit pas et les rôles qu'on leur impose."
   ],
   // Version anglaise de la bio (affichée quand on choisit EN)
   bio_en: [
-    "Rafael Cunha Da Silva is a visual artist trained at ECAL. He works across painting, sculpture and installation.",
-    "His creatures, made of wool, hair, sand or concrete, inhabit the places nobody looks at: warehouses, corridors, janitor's closets, offices after closing time. A small human face often peers out from their huge bodies. They speak of work, fatigue, transformed bodies, and what happens when no one is watching."
+    "Rafael Cunha Da Silva came to painting, sculpture and installation through drawing and comics. He builds hybrid worlds where industrial materials, folklore figures and workplaces collide, populated by exhausted heroes, hapless champions, chimeric creatures and fragmented bodies. Drawing on his own experience of manual labour, he stages the confrontation between those who work and the systems that control them. Pallets, cleaning carts and wrestling rings become stage sets for endurance, obsolescence and absurdity. Grotesque, marginal and at times defiant, his creatures haunt these real or imagined places as tragic figures pushed to the brink. Caught between function and fantasy, these worker avatars are shaped, or worn down, by repetitive gestures, unseen labour and the roles imposed on them."
   ],
   email: "contact@rafaelcunhadasilva.com",           // ← à remplacer
   instagram: "https://instagram.com/rafael.cdsv",                             // ex. "https://instagram.com/racudas"
