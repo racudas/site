@@ -55,6 +55,20 @@ const INFOS = {
    Laisse "" pour une info que tu ne veux pas afficher.
    --------------------------------------------------------- */
 const OEUVRES = [
+   {
+    id: "ultrapu",
+    titre: "L'Ultrapu",
+    annee: "",
+    technique: "Laine, techniques mixtes",
+    technique_en: "Wool, mixed media",
+    dimensions: "",
+    couleur: "#8d90cf",
+    image: "images/ultrapu.jpg",
+    mini: "images/mini/ultrapu.jpg",
+    expo: true,
+    texte: "De la série Les Amalgamés, un bestiaire fictif. L'Ultrapu est un ouvrier post-humain, modifié pour supporter des tâches extrêmes puis usé par elles. Petit, voûté, couvert de laine, il garde un visage humain.",
+    texte_en: "From the series Les Amalgamés, a fictional bestiary. L'Ultrapu is a post-human worker, altered to endure extreme tasks and then worn out by them. Short, hunched, covered in wool, he still has a human face."
+  },   
   {
     id: "joao-pestana",
     titre: "João Pestana",
@@ -68,20 +82,6 @@ const OEUVRES = [
     expo: true,
     texte: "",
     texte_en: ""
-  },
-  {
-    id: "ultrapu",
-    titre: "L'Ultrapu",
-    annee: "",
-    technique: "Laine, techniques mixtes",
-    technique_en: "Wool, mixed media",
-    dimensions: "",
-    couleur: "#8d90cf",
-    image: "images/ultrapu.jpg",
-    mini: "images/mini/ultrapu.jpg",
-    expo: true,
-    texte: "De la série Les Amalgamés, un bestiaire fictif. L'Ultrapu est un ouvrier post-humain, modifié pour supporter des tâches extrêmes puis usé par elles. Petit, voûté, couvert de laine, il garde un visage humain.",
-    texte_en: "From the series Les Amalgamés, a fictional bestiary. L'Ultrapu is a post-human worker, altered to endure extreme tasks and then worn out by them. Short, hunched, covered in wool, he still has a human face."
   },
   {
     id: "wild-gravelocks",
