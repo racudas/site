@@ -66,11 +66,14 @@ const OEUVRES = [
     image: "images/ultrapu.jpg",
     mini: "images/mini/ultrapu.jpg",
     expo: true,
-    texte: "De la série Les Amalgamés, un bestiaire fictif. L'Ultrapu est un ouvrier post-humain, modifié pour supporter des tâches extrêmes puis usé par elles. Petit, voûté, couvert de laine, il garde un visage humain.",
+    texte: [
+      "C'est une créature post-humaine, suspendue entre la vie et la dépouille. Sa posture immobile, presque méditative, suggère un état d'introspection, un retrait du monde. Son corps trapu, fait de laine et de matériaux rigides, évoque une figure burlesque, presque de dessin animé, quelque part entre la peluche et le monstre. Ni humain, ni animal, ni tout à fait objet, il échappe à toute classification.",
+      "L'œuvre explore le monstre comme une forme humaine spéculative, qui partage des traits physiques avec les créatures de la science-fiction, de la fantasy et des récits médiévaux. L'Ultrapu apparaît comme un être façonné par et pour l'Anthropocène."
+    ],
     texte_en: [
        "It is a post-human creature, caught between life and remains. Its still, almost meditative posture suggests a state of introspection, a withdrawal from the world. Its stocky body, made of wool and rigid materials, evokes a burlesque, cartoonish figure, somewhere between a plush toy and a monster. Neither human, nor animal, nor truly an object, it lives outside of taxonomy.",
        "It explores the monster as a speculative human form, sharing physical traits with creatures from science fiction, fantasy, and medieval tales. The Ultrapu emerges as a being shaped by and for the Anthropocene."
-       ],
+    ],
   },   
   {
     id: "joao-pestana",
