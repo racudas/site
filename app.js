@@ -89,6 +89,12 @@
 
   let courant = -1, ouvert = false;
 
+  // Un texte = "un paragraphe" ou ["paragraphe 1", "paragraphe 2", ...]
+  function paragraphes(x) {
+    const liste = (Array.isArray(x) ? x : [x]).filter(Boolean);
+    return liste.map((p) => `<p>${esc(p)}</p>`).join("");
+  }
+
   function vueOeuvre(i) {
     const o = LISTE[i];
     const f = o.image || (o.images && o.images[0]);
@@ -106,7 +112,7 @@
         <div class="desc"><div>
           <h2>${esc(o.titre)}</h2>
           ${meta ? `<p class="meta">${meta}</p>` : ""}
-          <p>${c(o, "texte") ? esc(c(o, "texte")) : t("avenir")}</p>
+          ${paragraphes(c(o, "texte")) || `<p>${t("avenir")}</p>`}
         </div></div>
       </div></div>
     </section>`;
