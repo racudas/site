@@ -8,7 +8,7 @@
    ========================================================= */
 
 const INFOS = {
-  nom: "Rafael Cunha Da Silva",
+  nom: "Rafael Cunha da Silva",
 
   // Fond de couleur derrière chaque œuvre :
   //   true  = le fond prend la couleur de l'œuvre
